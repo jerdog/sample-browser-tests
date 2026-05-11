@@ -1,0 +1,33 @@
+id,suite,priority,type,description,steps,expected_result,playwright_test,unit_test
+HP-01,Homepage,High,Content,Page title contains store brand name,"Navigate to /; check browser tab title",Title matches /TechStore/,homepage.spec.ts > HP-01,
+HP-02,Homepage,High,Functional,Hero heading is visible on load,"Navigate to /; verify h1 is present and visible",H1 heading is rendered above the fold,homepage.spec.ts > HP-02,
+HP-03,Homepage,High,Functional,Hero CTA button links to product listing,"Navigate to /; click Shop All Products",Navigates to /products,homepage.spec.ts > HP-03,
+HP-04,Homepage,Medium,Content,All four category tiles are shown,"Navigate to /; count category tiles in Shop by Category section",Laptops + Desktops + Accessories + Monitors all present,homepage.spec.ts > HP-04,
+HP-05,Homepage,High,Functional,Featured products section renders cards,"Navigate to /; verify at least one product-card is visible",At least 1 featured product card visible,homepage.spec.ts > HP-05,
+HP-06,Homepage,High,Content,Featured products are all in stock,"Navigate to /; check each featured card for Out of Stock badge",No featured card shows Out of Stock,homepage.spec.ts > HP-06,
+HP-07,Homepage,Medium,Functional,Logo click returns to homepage,"Navigate to /products; click TechStore logo",Redirects to /,homepage.spec.ts > HP-07,
+NAV-01,Navigation,High,Functional,Laptops nav link filters product listing,"Click Laptops in header nav; check URL and results",URL contains category=laptops and products are shown,navigation.spec.ts > NAV-01,
+NAV-02,Navigation,High,Functional,Laptops category returns laptop products,"Navigate to /products?category=laptops; count product cards","At least 2 laptop products shown, 0 products found message absent",navigation.spec.ts > NAV-02,products.test.ts > getProductsByCategory
+NAV-03,Navigation,Medium,Functional,Empty category shows no-products message,"Navigate to /products?category=monitors; check page content",No products found message is displayed gracefully,navigation.spec.ts > NAV-03,
+NAV-04,Navigation,Medium,Content,Product listing breadcrumb is accurate,"Navigate to /products?category=laptops; inspect breadcrumb",Breadcrumb reads Home / Laptops,navigation.spec.ts > NAV-04,
+NAV-05,Navigation,High,Functional,Cart count badge increments after add to cart,"Add an item; check header cart badge count",Badge shows 1,navigation.spec.ts > NAV-05,
+PDP-01,Product Detail,High,Content,Product name rendered as h1,"Navigate to /products/probook-15; check h1 text",H1 contains ProBook 15,product-detail.spec.ts > PDP-01,
+PDP-02,Product Detail,High,Content,Price displayed in correct USD format,"Navigate to /products/probook-15; check price element",Shows $1440.00 with currency symbol and comma formatting,product-detail.spec.ts > PDP-02,products.test.ts > formatPrice
+PDP-03,Product Detail,Medium,Logic,Ex-tax price is mathematically correct,"Navigate to /products/probook-15; compare listed price to ex-tax price","Ex Tax = price / 1.2, rounded to 2 decimal places",product-detail.spec.ts > PDP-03,products.test.ts > getPreTaxPrice
+PDP-04,Product Detail,High,Content,In-stock product shows green stock badge,"Navigate to /products/probook-15; check stock badge",Badge reads In Stock in green,product-detail.spec.ts > PDP-04,
+PDP-05,Product Detail,High,Content,Out-of-stock product shows red stock badge,"Navigate to /products/ultraslim-13; check stock badge",Badge reads Out of Stock in red,product-detail.spec.ts > PDP-05,
+PDP-06,Product Detail,Critical,Functional,Add to Cart is disabled for out-of-stock products,"Navigate to /products/ultraslim-13; inspect Add to Cart button",Button is disabled and not clickable,product-detail.spec.ts > PDP-06,
+PDP-07,Product Detail,Medium,Content,Breadcrumb includes category and product name,"Navigate to /products/probook-15; inspect breadcrumb","Breadcrumb reads Home / Laptops / ProBook 15",product-detail.spec.ts > PDP-07,
+PDP-08,Product Detail,Low,Content,Specifications table is rendered,"Navigate to /products/probook-15; scroll to specs section",Spec table rows are visible with key/value pairs,product-detail.spec.ts > PDP-08,
+PDP-09,Product Detail,Medium,Functional,Unknown product slug shows 404,"Navigate to /products/does-not-exist",404 page is shown,product-detail.spec.ts > PDP-09,
+CART-01,Cart,High,Functional,Empty cart shows empty state,"Navigate to /cart",Heading reads Your cart is empty,cart.spec.ts > CART-01,cart.test.ts > isCartEmpty
+CART-02,Cart,High,Functional,Adding product increments header cart count,"Navigate to product; click Add to Cart; check header",Cart badge shows 1,cart.spec.ts > CART-02,cart.test.ts > addToCart
+CART-03,Cart,High,Functional,Cart page lists added product,"Add ProBook 15 to cart; navigate to /cart",Cart item row shows ProBook 15,cart.spec.ts > CART-03,
+CART-04,Cart,Critical,Logic,Cart order total accounts for quantity,"Add 1 item; increase qty to 2; check order total","Total = price × quantity (e.g. 2 × $1440 = $2880)",cart.spec.ts > CART-04,cart.test.ts > getCartTotal
+CART-05,Cart,High,Functional,Removing item empties cart,"Add item; navigate to cart; click remove",Empty cart state is shown,cart.spec.ts > CART-05,cart.test.ts > removeFromCart
+CART-06,Cart,Medium,Content,Item subtotal on cart page is correct,"Add 1x ProBook 15; view cart; check item subtotal column",Subtotal reads $1440.00,cart.spec.ts > CART-06,
+FTR-01,Footer,Medium,Content,Footer displays store brand name,"Navigate to /; scroll to footer",Footer contains TechStore,footer.spec.ts > FTR-01,
+FTR-02,Footer,Low,Content,Footer copyright year is current,"Navigate to /; scroll to footer; check copyright text",Copyright year matches current year,footer.spec.ts > FTR-02,
+FTR-03,Footer,High,Functional,About Us link navigates to a valid page,"Navigate to /; click About Us in footer",Page loads without 404 error,footer.spec.ts > FTR-03,
+FTR-04,Footer,Medium,Functional,Footer shop links navigate to correct category,"Click Laptops in footer shop section",URL contains category=laptops,footer.spec.ts > FTR-04,
+FTR-05,Footer,Low,Content,Privacy Policy link is present in footer,"Navigate to /; scroll to footer",Privacy Policy link is visible,footer.spec.ts > FTR-05,
