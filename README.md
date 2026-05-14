@@ -65,7 +65,8 @@ The app runs at [http://localhost:3000](http://localhost:3000).
 |---------|-------------|
 | `npm run test:unit` | Jest unit tests only |
 | `npm run test:unit -- --coverage` | Unit tests + coverage report |
-| `npm run test:e2e` | Playwright E2E tests (starts dev server automatically) |
+| `npm run test:e2e` | Playwright E2E tests, headless (starts dev server automatically) |
+| `npm run test:e2e:demo` | Playwright E2E tests, **headed + sequential** — single visible browser window with 500 ms slowMo; use this for live demos |
 | `npm run test:e2e:ui` | Playwright with interactive UI |
 
 ---
@@ -81,10 +82,12 @@ Open this project in Claude Code, then type:
 Claude will:
 1. Parse `test-cases.csv` and summarize the test plan
 2. Run Jest unit tests with coverage and narrate results
-3. Run Playwright E2E tests and narrate results
+3. Run Playwright E2E tests in a **visible browser window** and narrate results
 4. Produce a regression report tracing each failure to its root cause
 5. Review source code quality independently of the test output
 6. Recommend fixes and new tests ordered by priority
+
+> **Tip:** The E2E phase opens a real Chromium window and steps through the app with a 500 ms pause between actions so the audience can follow along. Tests run sequentially (one browser window) for clarity.
 
 ---
 

@@ -11,6 +11,7 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    launchOptions: { slowMo: 500 },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

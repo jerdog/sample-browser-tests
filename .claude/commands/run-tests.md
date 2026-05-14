@@ -11,6 +11,7 @@ Work through the following phases **in order**. Narrate every step as you go —
 Read `test-cases.csv` and parse every row.
 
 Print a clean summary:
+
 - Total test cases, broken down by suite (Homepage, Navigation, Product Detail, Cart, Footer)
 - Count by priority: Critical / High / Medium / Low
 - Flag any CSV rows where both `playwright_test` and `unit_test` columns are empty — those are test cases with no automated coverage at all
@@ -24,16 +25,19 @@ Then tell the user: "Here is what we are about to test."
 Tell the user you are running the unit test suite with coverage.
 
 Run:
-```
+
+```bash
 npm run test:unit -- --coverage 2>&1
 ```
 
 As output arrives, narrate:
+
 - Each test file as it starts running
 - Any **failing test** immediately — show the test name, the actual value, and the expected value
 - The coverage table when it appears
 
 After the run completes:
+
 1. Print pass/fail counts
 2. For every failure, look up its `unit_test` column match in the CSV and state which business requirement just failed
 3. List every source file in `src/lib/` that is below 80% branch coverage — explain what the untested branches are and what bug they might be hiding
@@ -45,11 +49,13 @@ After the run completes:
 Tell the user you are now running the Playwright end-to-end suite against the live dev server.
 
 Run:
-```
-npm run test:e2e -- --reporter=list 2>&1
+
+```bash
+npm run test:e2e:demo -- --reporter=list 2>&1
 ```
 
 As results stream in:
+
 - Narrate each spec file when it starts (e.g. "Running homepage tests…")
 - For each **passing** test, note it briefly
 - For each **failing** test:
@@ -64,7 +70,7 @@ As results stream in:
 
 Combine all failures from Phases 2 and 3 and produce this report:
 
-```
+```markdown
 ## Regression Report
 
 ### Critical (block release)
@@ -93,11 +99,13 @@ Group failures by root cause where possible — multiple failing tests often tra
 Tell the user you are now reviewing source code quality independently of the test results.
 
 First run a TypeScript type check:
-```
+
+```bash
 npx tsc --noEmit 2>&1
 ```
 
 Then read and review these files:
+
 - `src/lib/products.ts`
 - `src/lib/cart.ts`
 - `src/components/AddToCartButton.tsx`
@@ -105,6 +113,7 @@ Then read and review these files:
 - `src/app/products/[slug]/page.tsx`
 
 Look for:
+
 - Logic errors and incorrect calculations
 - Missing disabled/guard states (e.g. buttons that should be inactive)
 - React best-practice violations (missing `key` props, missing `aria` attributes)
@@ -117,7 +126,7 @@ Report findings as a prioritized numbered list. Each item must include: what it 
 
 ## Phase 6 — Summary and next steps
 
-End with a clean executive summary:
+End with a clean executive summary printed to the terminal:
 
 **Test results:** X total | X passed | X failed | X% pass rate
 **Unit coverage:** X% statements | X% branches
@@ -129,3 +138,25 @@ Then give two actionable lists:
 **Fix now (Critical/High):** numbered, each with the exact code change needed
 
 **New tests to write:** specific test cases that would close the coverage gaps found in Phase 2 — one line each describing what to assert
+
+---
+
+## Phase 7 — Write report and open preview
+
+After printing the summary, persist it as a markdown file.
+
+Compute today's date in YYYY-MM-DD format and use the Write tool to save the complete Phase 6 executive summary — including the test results line, coverage line, both bug lists, the fix-now list, and the new-tests list — to:
+
+```
+test-results/test-report-YYYY-MM-DD.md
+```
+
+Format the file with proper markdown headings (`##`) for each section so it renders cleanly in preview.
+
+Then run:
+
+```bash
+code test-results/test-report-YYYY-MM-DD.md
+```
+
+Finally, tell the user: "Report saved to `test-results/test-report-YYYY-MM-DD.md` and opened in VS Code. Press **Cmd+Shift+V** (macOS) or **Ctrl+Shift+V** (Windows/Linux) to open the markdown preview pane."
